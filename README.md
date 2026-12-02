@@ -6,7 +6,7 @@
 
 App_Jango_01 - корневая папка. далее идут три папки: backend, frontend и db. в папке backend находится jango, также в неё установлен venv. в папке backend есть папка templates с разделами сайта и папка static со статическими данными. в папке db находится база данных. в папке frontend находятся папки site с кодом для сайта и react с кодом из create react app для приложение на react. 
 
-5432 - порт для базы данных
+5432 - порт для базы данных.
 
 8000 - порт для бекенда. у бекенда есть две страницы. main.html - основная страница и register.html - страница регистрации в приложении react.
 
@@ -17,4 +17,5 @@ App_Jango_01 - корневая папка. далее идут три папк�
 в корневой директории App_Jango_01 есть gitignore. 
 
 есть докер. в папке backend есть dockerfile и dockerignore. в папке frontend\react есть dockerfile и dockerignore. в папке frontend\site есть dockerfile. в корневой директории App_Jango_01 лежит docker-compose.yml.  
+
 sudo docker compose up --build - билд проекта
