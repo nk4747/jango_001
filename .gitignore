@@ -1,50 +1,47 @@
-# --- Python / Django (Backend) ---
+## ===== Python / Django (backend) =====
 __pycache__/
 *.py[cod]
 *$py.class
 *.egg-info/
 .pytest_cache/
 
-# Виртуальное окружение (только бэкенд)
-backend/venv/
+# Виртуальное окружение
+venv/
 
-# База данных Django (если вдруг есть sqlite)
-backend/*.sqlite3
+# Django
+*.sqlite3
+staticfiles/
+media/
 
-# Собранная статика и медиа Django (результат collectstatic)
-backend/staticfiles/
-backend/media/
-
-# --- База данных PostgreSQL (Критично!) ---
-# Игнорируем всю папку db, так как там лежат бинарные файлы данных
-db/
-# Оставляем возможность закоммитить пустую папку, если нужно
+# ===== База данных PostgreSQL =====
+db/*
 !db/.gitkeep
 
-# --- Frontend (React + Site) ---
-# Зависимости React (frontend/react/node_modules)
+# ===== Node.js (React и site) =====
 node_modules/
-# Зависимости сайта (если там тоже npm)
-**/node_modules/
-
-# Сборки (build) для React и для сайта
-frontend/react/build/
-frontend/site/build/
-
-# Логи npm/yarn
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# --- Секреты и Окружение ---
+# Кеш ESLint (из CRA)
+.eslintcache
+
+# Сборки
+frontend/react/build/
+frontend/site/build/
+
+# Отчёты тестов (из CRA)
+coverage/
+
+# ===== Секреты и окружение =====
 .env
 .env.*
 !.env.example
 
-# --- Docker ---
+# ===== Логи =====
 *.log
 
-# --- IDE и ОС ---
+# ===== IDE и ОС =====
 .vscode/
 .idea/
 *.swp
