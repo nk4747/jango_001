@@ -18,4 +18,4 @@ App_Jango_01 - корневая папка. далее идут три папк�
 
 есть докер. в папке backend есть dockerfile и dockerignore. в папке frontend\react есть dockerfile и dockerignore. в папке frontend\site есть dockerfile. в корневой директории App_Jango_01 лежит docker-compose.yml.  
 
-sudo docker compose up --build - билд проекта
+sudo docker compose up --build - билд проекта.
