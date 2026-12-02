@@ -14,7 +14,7 @@ App_Jango_01 - корневая папка. далее идут три папк�
 
 8080 - порт для сайта. на сайте доступна одна страница index.html.
 
-в корневой директории App_Jango_01 есть gitignore. в папке frontend\site есть gitignore из create react app. 
+в корневой директории App_Jango_01 есть gitignore. 
 
 есть докер. в папке backend есть dockerfile и dockerignore. в папке frontend\react есть dockerfile и dockerignore. в папке frontend\site есть dockerfile. в корневой директории App_Jango_01 лежит docker-compose.yml.  
 sudo docker compose up --build - билд проекта
