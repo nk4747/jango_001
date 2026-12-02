@@ -1,4 +1,8 @@
 from django.shortcuts import render
 
-def main_page(request):
-    return render(request, 'main.html')
+def home(request):
+    return render(request, 'main.html', {'title': 'Главная'})  # Или отдельный home.html
+
+def register_page(request):
+    # Просто отдаём HTML-шаблон. Логика регистрации — в DRF API
+    return render(request, 'register.html')

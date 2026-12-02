@@ -21,8 +21,8 @@ from api import views
 
 
 urlpatterns = [
-    path('', views.main_page, name='main'),
-    path('admin/', admin.site.urls),
+    path('', views.home, name='home'),
+    path('register/', views.register_page, name='register'),
     path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
     path('api/docs/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-ui'),
 ]

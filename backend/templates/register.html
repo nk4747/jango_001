@@ -1,0 +1,86 @@
+{% extends "main.html" %}
+
+{% block title %}Регистрация — AppJango{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h4 class="mb-0">Регистрация</h4>
+            </div>
+            <div class="card-body">
+                <form id="registerForm">
+                    {% csrf_token %}
+                    <!-- Django CSRF токен обязателен для POST-запросов -->
+
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Имя пользователя</label>
+                        <input type="text" class="form-control" id="username" required placeholder="Придумайте логин">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" required placeholder="name@example.com">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Пароль</label>
+                        <input type="password" class="form-control" id="password" required minlength="8" placeholder="Минимум 8 символов">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Зарегистрироваться</button>
+                </form>
+
+                <div id="message" class="mt-3 text-center"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('registerForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+
+    const form = e.target;
+    const username = form.querySelector('#username').value.trim();
+    const email = form.querySelector('#email').value.trim();
+    const password = form.querySelector('#password').value;
+
+    const messageEl = document.getElementById('message');
+    messageEl.textContent = '';
+    messageEl.className = 'mt-3 text-center';
+
+    try {
+        // Важно: в продакшене лучше использовать относительный путь, а не хардкод порта
+        const response = await fetch('/api/register/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                // Если нужно, можно добавить CSRF-токен в заголовок, но для DRF API часто используют JWT
+            },
+            body: JSON.stringify({ username, email, password }),
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+            messageEl.textContent = 'Регистрация успешна! Перенаправление...';
+            messageEl.classList.add('text-success');
+            setTimeout(() => {
+                window.location.href = '/app/'; // Ведёт на React-приложение
+            }, 1500);
+        } else {
+            // DRF обычно возвращает ошибки в поле non_field_errors или по полям
+            const errors = data.non_field_errors || data.username || data.email || data.password || ['Ошибка регистрации'];
+            messageEl.textContent = Array.isArray(errors) ? errors.join('; ') : errors;
+            messageEl.classList.add('text-danger');
+        }
+    } catch (err) {
+        messageEl.textContent = 'Произошла ошибка соединения. Проверьте консоль.';
+        messageEl.classList.add('text-danger');
+        console.error(err);
+    }
+});
+</script>
+{% endblock %}
