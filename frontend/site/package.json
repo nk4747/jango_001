@@ -1,0 +1,17 @@
+{
+  "name": "site",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "live-server --port=8080 --host=localhost .",
+    "watch:css": "esbuild src/styles.css --watch --outfile=dist/styles.css",
+    "watch:js": "esbuild src/main.js --watch --bundle --outfile=dist/main.js",
+    "watch": "concurrently \"npm:watch:css\" \"npm:watch:js\"",
+    "build": "esbuild src/main.js --bundle --minify --outfile=dist/main.js && esbuild src/styles.css --minify --outfile=dist/styles.css"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0",
+    "esbuild": "^0.24.0",
+    "live-server": "^1.2.2"
+  }
+}

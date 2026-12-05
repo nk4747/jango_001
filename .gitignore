@@ -28,7 +28,7 @@ yarn-error.log*
 
 # Сборки
 frontend/react/build/
-frontend/site/build/
+frontend/site/dist/
 
 # Отчёты тестов (из CRA)
 coverage/
