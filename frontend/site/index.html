@@ -1,1 +1,37 @@
-site here
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App_Jango_01 — моё приложение</title>
+    <link rel="stylesheet" href="dist/styles.css">
+    <script src="dist/main.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="logo">App_Jango_01</div>
+        <nav>
+            <a href="#about">О приложении</a>
+            <a href="http://localhost:8000/register/">Регистрация</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Добро пожаловать!</h1>
+        <p id="about">
+            Здесь будет описание вашего приложения: что оно делает,
+            какие задачи решает и чем полезно пользователям.
+        </p>
+        <div>
+            <!-- Главная кнопка: ведёт на страницу main.html бекенда -->
+            <a href="http://localhost:8000" class="btn">Открыть приложение</a>
+            <!-- Вторая кнопка: на страницу регистрации -->
+            <a href="http://localhost:8000/register/" class="btn btn-ghost">Регистрация</a>
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2026 App_Jango_01. Все права защищены.
+    </footer>
+</body>
+</html>

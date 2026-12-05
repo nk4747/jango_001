@@ -9,6 +9,11 @@ services:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app_user -d app_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
 
   backend:
     build: ./backend
@@ -18,7 +23,8 @@ services:
     ports:
       - "8000:8000"
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     environment:
       POSTGRES_DB: app_db
       POSTGRES_USER: app_user
@@ -34,11 +40,25 @@ services:
       - "3000:3000"
     depends_on:
       - backend
+    environment:
+      - CHOKIDAR_USEPOLLING=true
 
   site:
     build: ./frontend/site
     ports:
       - "8080:80"
+    develop:
+      watch:
+        # готовые файлы из dist копируем в контейнер сразу
+        - action: sync
+          path: ./frontend/site/dist
+          target: /usr/share/nginx/html/dist
+        - action: sync
+          path: ./frontend/site/index.html
+          target: /usr/share/nginx/html/index.html
+        # если меняется package.json — пересобрать образ целиком
+        - action: rebuild
+          path: ./frontend/site/package.json
 
 volumes:
   pgdata:
