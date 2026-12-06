@@ -57,8 +57,9 @@ document.getElementById('registerForm').addEventListener('submit', async functio
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                // Если нужно, можно добавить CSRF-токен в заголовок, но для DRF API часто используют JWT
+                'X-CSRFToken': form.querySelector('input[name="csrfmiddlewaretoken"]').value,
             },
+            credentials: 'same-origin',
             body: JSON.stringify({ username, email, password }),
         });
 
@@ -67,9 +68,6 @@ document.getElementById('registerForm').addEventListener('submit', async functio
         if (response.ok) {
             messageEl.textContent = 'Регистрация успешна! Перенаправление...';
             messageEl.classList.add('text-success');
-            setTimeout(() => {
-                window.location.href = '/app/'; // Ведёт на React-приложение
-            }, 1500);
         } else {
             // DRF обычно возвращает ошибки в поле non_field_errors или по полям
             const errors = data.non_field_errors || data.username || data.email || data.password || ['Ошибка регистрации'];

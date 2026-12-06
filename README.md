@@ -4,7 +4,22 @@
 
 установлен swagger для jango через drf_spectacular. установлен RestApi для jango через djangorestframework. 
 
-App_Jango_01 - корневая папка. далее идут три папки: backend, frontend и db. в папке backend находится jango, также в неё установлен venv. в папке backend есть папка templates с разделами сайта и папка static со статическими данными. в папке db находится база данных. в папке frontend находятся папки site с кодом для сайта и react с кодом из create react app для приложение на react. в папке site есть свой package.json, папка src с файлами  js и css для сайта.
+App_Jango_01 - корневая папка. далее идут три папки: backend, frontend и db. в папке backend находится код jango, также в неё установлен venv. в папке backend есть папка templates с разделами сайта и папка static со статическими данными. в папке db находится база данных. в папке frontend находятся папки site с кодом для сайта и react с кодом из create react app для приложение на react. в папке site есть свой package.json, папка src с файлами  js и css для сайта.
+
+backend/
+├── manage.py
+├── config/            # или как называется ваш проект
+│   ├── settings.py
+│   ├── urls.py        # корневой urls
+│   └── ...
+├── api/               # ваше приложение
+│   ├── __init__.py
+│   ├── models.py      # модель (M) — не трогаем, берём готового User
+│   ├── views.py       # контроллер (C) — ручка
+│   ├── serializers.py # сериализатор — валидация и сохранение
+│   └── urls.py        # маршруты ручек
+├── templates/
+│   └── register.html  # представление (V) — уже есть
 
 5432 - порт для базы данных.
 
