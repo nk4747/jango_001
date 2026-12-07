@@ -6,20 +6,65 @@
 
 App_Jango_01 - корневая папка. далее идут три папки: backend, frontend и db. в папке backend находится код jango, также в неё установлен venv. в папке backend есть папка templates с разделами сайта и папка static со статическими данными. в папке db находится база данных. в папке frontend находятся папки site с кодом для сайта и react с кодом из create react app для приложение на react. в папке site есть свой package.json, папка src с файлами  js и css для сайта.
 
-backend/
-├── manage.py
-├── config/            # или как называется ваш проект
-│   ├── settings.py
-│   ├── urls.py        # корневой urls
-│   └── ...
-├── api/               # ваше приложение
-│   ├── __init__.py
-│   ├── models.py      # модель (M) — не трогаем, берём готового User
-│   ├── views.py       # контроллер (C) — ручка
-│   ├── serializers.py # сериализатор — валидация и сохранение
-│   └── urls.py        # маршруты ручек
-├── templates/
-│   └── register.html  # представление (V) — уже есть
+структура проекта. 
+
+Project/App_Jango_01/
+├── backend
+│   ├── api
+│   │   ├── admin.py
+│   │   ├── apps.py
+│   │   ├── __init__.py
+│   │   ├── migrations
+│   │   ├── models.py
+│   │   ├── __pycache__
+│   │   ├── serializers.py
+│   │   ├── tests.py
+│   │   ├── urls.py
+│   │   └── views.py
+│   ├── config
+│   │   ├── asgi.py
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   ├── settings.py
+│   │   ├── urls.py
+│   │   └── wsgi.py
+│   ├── db.sqlite3
+│   ├── dockerfile
+│   ├── manage.py
+│   ├── requirements.txt
+│   ├── static
+│   │   ├── css
+│   │   └── images
+│   ├── templates
+│   │   ├── main.html
+│   │   └── register.html
+│   └── venv
+│       ├── bin
+│       ├── include
+│       ├── lib
+│       ├── lib64 -> lib
+│       └── pyvenv.cfg
+├── db
+├── docker-compose.yml
+├── frontend
+│   ├── react
+│   │   ├── build
+│   │   ├── dockerfile
+│   │   ├── node_modules
+│   │   ├── package.json
+│   │   ├── package-lock.json
+│   │   ├── public
+│   │   ├── README.md
+│   │   ├── src
+│   │   └── tsconfig.json
+│   └── site
+│       ├── dist
+│       ├── dockerfile
+│       ├── global.css
+│       ├── index.html
+│       ├── package.json
+│       └── src
+└── README.md
 
 5432 - порт для базы данных.
 
