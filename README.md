@@ -34,10 +34,11 @@ Project/App_Jango_01/
 │   ├── requirements.txt
 │   ├── static
 │   │   ├── css
-│   │   └── images
+│   │   ├── images
+│   │   └── js
 │   ├── templates
-│   │   ├── main.html
-│   │   └── register.html
+│   │   ├── main.html (главная страница сайта, которую отдает бек)
+│   │   └── register.html (страница регистрации пользователя в приложении реакт и на сайте)
 │   └── venv
 │       ├── bin
 │       ├── include
@@ -61,7 +62,7 @@ Project/App_Jango_01/
 │       ├── dist
 │       ├── dockerfile
 │       ├── global.css
-│       ├── index.html
+│       ├── index.html (статическая страница сайта)
 │       ├── package.json
 │       └── src
 └── README.md
